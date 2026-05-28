@@ -267,8 +267,6 @@ export function EmailGate({
           </form>
         </div>
       </div>
-
-      <TrustStrip />
     </div>
   );
 }
@@ -345,25 +343,6 @@ function DeliverablePanel() {
           </li>
         ))}
       </ul>
-    </div>
-  );
-}
-
-function TrustStrip() {
-  return (
-    <div className="mt-6 grid sm:grid-cols-3 gap-x-6 gap-y-3 px-2">
-      {[
-        ['Where this goes', 'Our records, plus tier-routed follow-ups about your result. Never sold.'],
-        ['What we store', 'Your email, answers, and score. Removable on request — email hello@aibankinginstitute.com.'],
-        ['No surprise sales calls', 'Briefings happen by request only. We will not cold-call your line.'],
-      ].map(([title, body]) => (
-        <div key={title} className="border-l-2 border-[color:var(--gold)]/40 pl-3">
-          <p className="font-serif-sc text-[10px] uppercase tracking-[0.18em] text-[color:var(--gold)]">
-            {title}
-          </p>
-          <p className="mt-1 text-xs text-[color:var(--slate-600)] leading-relaxed">{body}</p>
-        </div>
-      ))}
     </div>
   );
 }
