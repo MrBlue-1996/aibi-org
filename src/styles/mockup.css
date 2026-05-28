@@ -1897,120 +1897,63 @@ section.mk-std { padding: 56px 0; }
    (2026-05-26 mockup port)
    ============================================================ */
 
-.mk-take-q-hero {
-  background: var(--ink); color: #fff;
-  padding: 40px 24px;
-  display: grid; gap: 32px; grid-template-columns: 1fr;
-  position: relative; overflow: hidden;
+/* Compact in-flow header for the questions phase. Replaces the marketing
+   SiteHeader chrome with wordmark + Save & exit + thin progress bar so
+   the first viewport on mobile is the question, not a dashboard. */
+.mk-take-flow-header {
+  background: #fff;
+  border-bottom: 1px solid var(--slate-100);
+  position: sticky; top: 0; z-index: 20;
 }
-@media (min-width: 960px) {
-  .mk-take-q-hero {
-    padding: 56px 48px;
-    grid-template-columns: 0.72fr 1.28fr;
-    gap: 48px;
-    align-items: center;
-  }
-}
-.mk-take-q-hero-chip {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(200, 162, 74, 0.10);
-  border: 1px solid rgba(200, 162, 74, 0.40);
-  border-radius: var(--r-pill);
-  padding: 8px 16px;
-  font-size: 13px; font-weight: 600; color: var(--gold-soft);
-  margin-bottom: 18px;
-}
-.mk-take-q-hero-chip .mk-dot {
-  width: 6px; height: 6px; background: var(--gold); border-radius: 999px;
-}
-.mk-take-q-hero-copy h2 {
-  font-size: clamp(32px, 5vw, 56px);
-  font-weight: 700; letter-spacing: -0.02em; line-height: 1.05;
-  margin: 0;
-}
-.mk-take-q-hero-copy p {
-  margin-top: 18px;
-  font-size: 16px; line-height: 1.55;
-  color: rgba(255,255,255,0.70);
-  max-width: 50ch;
-}
-
-.mk-take-q-card {
-  background: #fff; color: var(--ink);
-  border-radius: var(--r-2xl); overflow: hidden;
-  box-shadow: var(--shadow-hero);
-}
-.mk-take-q-card-score {
-  background: var(--ink); color: #fff;
-  padding: 24px;
+.mk-take-flow-header-row {
+  max-width: 1200px; margin: 0 auto;
+  padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
 }
 @media (min-width: 720px) {
-  .mk-take-q-card {
-    display: grid; grid-template-columns: 0.38fr 0.62fr;
-  }
-  .mk-take-q-card-score { padding: 28px; }
+  .mk-take-flow-header-row { padding: 14px 32px; }
 }
-.mk-take-q-card-score .mk-k {
-  font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
-  text-transform: uppercase; color: var(--gold-soft);
-  margin: 0;
+.mk-take-flow-brand {
+  display: flex; flex-direction: column;
+  text-decoration: none; color: inherit;
+  line-height: 1.2;
 }
-.mk-take-q-card-num {
-  margin-top: 20px;
-  display: flex; align-items: baseline; gap: 6px;
+.mk-take-flow-brand-name {
+  font-size: 14px; font-weight: 600; color: var(--ink);
 }
-.mk-take-q-card-num .mk-v {
-  font-size: 56px; font-weight: 700; color: var(--gold-soft);
-  line-height: 1; letter-spacing: -0.03em;
+.mk-take-flow-brand-sub {
+  font-size: 11px; font-weight: 500; color: var(--slate-500);
+  letter-spacing: 0.04em;
 }
-.mk-take-q-card-num .mk-u {
-  font-size: 14px; color: rgba(255,255,255,0.50);
+.mk-take-flow-meta {
+  display: flex; align-items: center; gap: 14px;
 }
-.mk-take-q-card-tier {
-  margin-top: 20px;
-  background: rgba(255,255,255,0.10);
-  border-radius: var(--r-lg);
-  padding: 14px 16px;
+.mk-take-flow-q {
+  font-size: 12px; font-weight: 600; color: var(--slate-600);
+  letter-spacing: 0.04em;
 }
-.mk-take-q-card-tier-v {
-  font-size: 18px; font-weight: 700; color: #fff;
-  margin: 4px 0 0;
+@media (max-width: 419px) {
+  .mk-take-flow-q { display: none; }
 }
-.mk-take-q-card-progress {
-  padding: 24px;
+.mk-take-flow-exit {
+  font-size: 13px; font-weight: 600; color: var(--gold-deep);
+  text-decoration: none;
+  padding: 6px 10px; border-radius: var(--r-md);
 }
-@media (min-width: 720px) { .mk-take-q-card-progress { padding: 28px; } }
-.mk-take-q-card-progress .mk-k {
-  font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
-  text-transform: uppercase; color: var(--gold-deep);
-  margin: 0;
-}
-.mk-take-q-card-progress h3 {
-  margin: 6px 0 16px;
-  font-size: 22px; font-weight: 700; color: var(--ink);
-}
-.mk-take-q-card-track {
-  height: 10px; background: var(--slate-100);
-  border-radius: var(--r-pill); overflow: hidden;
-}
-.mk-take-q-card-fill {
-  height: 100%; background: var(--gold);
-  transition: width .35s ease;
-  border-radius: var(--r-pill);
-}
-.mk-take-q-card-meta {
-  margin-top: 18px;
-  display: grid; gap: 10px; grid-template-columns: 1fr;
-}
-@media (min-width: 480px) {
-  .mk-take-q-card-meta { grid-template-columns: repeat(3, 1fr); }
-}
+.mk-take-flow-exit:hover { background: var(--cream-2); color: var(--ink); }
 
-/* Question panel — side by side */
+/* Question panel — side by side.
+   Top padding intentionally tight on mobile so the question prompt
+   lands in the first viewport (390x844) right under the flow header.
+   Desktop keeps generous breathing room. */
 .mk-take-q-panel {
   max-width: 1200px; margin: 0 auto;
-  padding: 48px 24px 80px;
-  display: grid; gap: 32px; grid-template-columns: 1fr;
+  padding: 20px 20px 64px;
+  display: grid; gap: 24px; grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .mk-take-q-panel { padding: 32px 24px 80px; gap: 32px; }
 }
 @media (min-width: 960px) {
   .mk-take-q-panel { grid-template-columns: 0.42fr 0.58fr; gap: 48px; align-items: start; padding: 64px 32px 96px; }
